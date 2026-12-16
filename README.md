@@ -8,41 +8,42 @@ Site **100 % statique** (HTML, CSS, JavaScript) : aucune installation serveur, a
 
 ## Contenu du dépôt
 
-```
-.
-├── index.html              Page unique du site (accueil, boutique, services, devis, avis, FAQ, contact)
-├── 404.html                Page « introuvable » personnalisée
-├── robots.txt              Autorisation d'indexation + lien vers le sitemap
-├── sitemap.xml             Plan du site pour les moteurs de recherche
-├── .nojekyll               Demande à GitHub Pages de publier les fichiers tels quels
-└── assets/
-    ├── styles.css          Design complet (thème sombre & or, responsive mobile → grand écran)
-    ├── app.js              Catalogue, filtres, recherche, panier, commande WhatsApp, FAQ, animations
-    ├── catalogue.js        Catalogue publié : produits, prix, photos et stocks
-    ├── logo.png            Logo (partages, réseaux sociaux)
-    ├── logo-192.png        Logo (icône, écran de chargement)
-    ├── favicon.png         Favicon
-    ├── apple-touch-icon.png  Icône iOS / Android
-    └── partage.png         Image d'aperçu 1200 × 630 pour les partages (WhatsApp, Facebook…)
-```
+Tous les fichiers sont **à la racine** du dépôt (pas de sous-dossier) :
 
-> ⚠️ **Important :** le dossier `assets/` doit être présent à la racine du dépôt, au même niveau que `index.html`. Sans lui, le site s'affiche sans style, sans produits et sans logo.
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Page unique du site (accueil, boutique, services, devis, avis, FAQ, contact) |
+| `404.html` | Page « introuvable » personnalisée |
+| `styles.css` | Design complet (thème sombre & or, responsive mobile → grand écran) |
+| `app.js` | Catalogue, filtres, recherche, panier, commande WhatsApp, FAQ, animations |
+| `catalogue.js` | Catalogue publié : produits, prix, photos et stocks |
+| `logo.png` | Logo (partages, réseaux sociaux) |
+| `logo-192.png` | Logo (icône, écran de chargement) |
+| `favicon.png` | Favicon |
+| `apple-touch-icon.png` | Icône iOS / Android |
+| `partage.png` | Image d'aperçu 1200 × 630 pour les partages (WhatsApp, Facebook…) |
+| `robots.txt` | Autorisation d'indexation + lien vers le sitemap |
+| `sitemap.xml` | Plan du site pour les moteurs de recherche |
+| `.nojekyll` | Demande à GitHub Pages de publier les fichiers tels quels |
+| `README.md` | Ce fichier |
+
+> ⚠️ **Important :** `index.html` doit rester à la racine du dépôt, au même niveau que `styles.css`, `app.js` et `catalogue.js`. Si un fichier est déplacé dans un sous-dossier, le site ne s'affiche plus correctement.
 
 ## Mise à jour du site sur GitHub
 
 1. Ouvrir le dépôt : https://github.com/baol313/baolelectronique
 2. **Add file → Upload files**
-3. Glisser les fichiers modifiés (ils remplacent automatiquement les anciens) puis **Commit changes**.
+3. Glisser les fichiers modifiés (ils remplacent automatiquement les anciens), puis **Commit changes**.
 4. GitHub Pages republie le site en une minute environ (recharger avec `Ctrl + F5`).
 
 ## Mettre à jour le catalogue (photos, prix, stocks)
 
-Le catalogue du site est le fichier **`assets/catalogue.js`**. Pour le modifier :
+Le catalogue du site est le fichier **`catalogue.js`**. Pour le modifier :
 
 1. Ouvrir l'espace administrateur **sur l'ordinateur de la boutique** (fichier local, non publié ici).
 2. Ajouter les photos (elles sont automatiquement optimisées en WebP, 1000 px max), renseigner les stocks et les prix.
 3. Cliquer sur **Publier le catalogue** : un fichier `catalogue.js` est téléchargé.
-4. Sur GitHub, ouvrir `assets/catalogue.js` → icône crayon (ou **Upload files** pour remplacer le fichier) → coller / déposer le nouveau contenu → **Commit changes**.
+4. Sur GitHub, ouvrir `catalogue.js` → icône crayon (ou **Upload files** pour remplacer le fichier) → coller / déposer le nouveau contenu → **Commit changes**.
 5. Le site en ligne est mis à jour automatiquement en une minute environ (penser à vider le cache ou recharger avec `Ctrl + F5`).
 
 > Les photos sont intégrées directement dans `catalogue.js`. Un fichier de 20 produits avec photos optimisées pèse généralement moins de 2 Mo, ce qui reste très raisonnable pour GitHub Pages.
@@ -51,9 +52,9 @@ Le catalogue du site est le fichier **`assets/catalogue.js`**. Pour le modifier 
 
 | À modifier | Où |
 |---|---|
-| Numéro WhatsApp, téléphones, adresse, horaires | `assets/app.js`, objet `CONFIG` en tête de fichier |
-| Couleurs, polices, espacements | `assets/styles.css`, variables `:root` |
-| Produits, prix, descriptions | `assets/catalogue.js` |
+| Numéro WhatsApp, téléphones, adresse, horaires | `app.js`, objet `CONFIG` en tête de fichier |
+| Couleurs, polices, espacements | `styles.css`, variables `:root` |
+| Produits, prix, descriptions | `catalogue.js` |
 | Titre, description, référencement | `index.html`, balises `<title>`, `meta description`, JSON-LD |
 | Adresse du site (partages, canonical, sitemap) | `index.html`, `404.html`, `robots.txt`, `sitemap.xml` |
 
